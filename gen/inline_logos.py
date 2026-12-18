@@ -1,6 +1,6 @@
 import base64, io, re, glob, os, shutil
 from PIL import Image
-R="/tmp/claude-0/-home-claude/4160dc96-70e4-507e-bf5d-2fe78152fe1f/scratchpad"
+R=__import__("os").environ.get("PXA_ROOT", "/home/claude/src")
 def webp(name, w, q=82):
     im=Image.open(f"{R}/logo-work/proxy-logo-{name}.png").convert("RGBA")
     h=round(im.height*w/im.width); im=im.resize((w,h),Image.LANCZOS)

@@ -1,6 +1,6 @@
 import os, re, shutil, zipfile
 
-ROOT = "/tmp/claude-0/-home-claude/4160dc96-70e4-507e-bf5d-2fe78152fe1f/scratchpad"
+ROOT = __import__("os").environ.get("PXA_ROOT", "/home/claude/src")
 HOME = ROOT + "/tilda-blocks"
 OUT = ROOT + "/tilda-cases"
 shutil.rmtree(OUT, ignore_errors=True)
@@ -86,6 +86,7 @@ html_c01 = f"""<section class="pxa pxa-hero" id="pxa-top">
 
 # ---------- c02 cases grid ----------
 cases = [
+ ("H.U.T.", "Одежда для туризма и охоты", "retail", "+86%", "доход выше расходов на рекламу (июль 2026)", "Ревизия рекламы, аналитика, УТП и акции, креативы и контекстная реклама.", "hut"),
  # name, label, industry key, figure, figure text, desc, slug
  ("Петров-Водкин","Ресторан русской кухни","rest","+77%","онлайн-бронирований за 3 месяца","Performance-реклама и локальные digital-каналы.","petrov-vodkin"),
  ("ОПТИ","Сеть АЗС, партнёр «Газпром нефти»","retail","+38%","регистраций в программе лояльности за 4 месяца","Performance-маркетинг и продвижение программы лояльности.","opti"),
@@ -112,7 +113,7 @@ def card(i, c):
     if fig:
         res = f'<div class="pxa-big pxa-fig" style="color:{colors[i%2]}">{fig}</div><p class="pxa-strong">{figtxt}</p>'
     else:
-        res = '<p class="pxa-strong">Плановые KPI выполнены</p>'
+        res = f'<p class="pxa-strong">{figtxt or "Плановые KPI выполнены"}</p>'
     d = f'<p class="pxa-desc">{desc}</p>' if desc else '<p class="pxa-desc pxa-ph">[Задача и что сделали — 1–2 предложения]</p>'
     return f'''<article class="pxa-case" data-ind="{ind}">
 <div class="pxa-cover" style="background:{covers[i%3]}">{name}</div>

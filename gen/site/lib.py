@@ -1,7 +1,7 @@
 import re, os, io, base64, glob, html as _html
 from PIL import Image
 
-ROOT = "/tmp/claude-0/-home-claude/4160dc96-70e4-507e-bf5d-2fe78152fe1f/scratchpad"
+ROOT = __import__("os").environ.get("PXA_ROOT", "/home/claude/src")
 SITE = "https://proxyagency.ru"
 TODAY = "2026-11-20"
 
@@ -108,14 +108,16 @@ def kpi(title, sub, hero_tile=None, tiles=(), scale=(), note="", fn=False):
     task = f'<span class="pxa-badge">{CHECK}Задача выполнена</span>'
     sc = '<span class="pxa-badge pxa-scale">Масштаб проекта</span>'
     out = f'<section class="pxa pxa-sec pxa-dark pxa-kpis" id="pxa-kpi"><div class="pxa-wrap"><h2 class="pxa-h2">{title}</h2><p class="pxa-kpi-sub">{sub}</p>'
+    fact = '<span class="pxa-badge pxa-scale">Данные за период</span>'
     if hero_tile:
-        n, t, s = hero_tile
+        n, t, s = hero_tile[:3]
+        if len(hero_tile) > 3: done = fact
         out += f'<ul class="pxa-kpi-grid" style="list-style:none;margin:44px 0 0;padding:0"><li class="pxa-kpi pxa-done pxa-kpi-hero"><div class="pxa-kpi-n">{n}</div><div class="pxa-kpi-body">{done}<p class="pxa-kpi-t">{t}</p><p class="pxa-kpi-src">{s}</p></div></li></ul>'
     if tiles:
         cls = "pxa-g4" if len(tiles) >= 4 else ("pxa-g3" if len(tiles) == 3 else ("pxa-g2" if len(tiles) == 2 else "pxa-g1"))
         out += f'<ul class="pxa-kpi-grid {cls}" style="list-style:none;padding:0;margin-top:{20 if hero_tile else 44}px">'
         for kind, n, t, s in tiles:
-            b = done if kind == "kpi" else task
+            b = fact if kind == "fact" else (done if kind == "kpi" else task)
             word = " pxa-word" if re.search(r"[А-Яа-я]{4,}", n) else ""
             out += f'<li class="pxa-kpi pxa-done">{b}<div class="pxa-kpi-n{word}">{n}</div><p class="pxa-kpi-t">{t}</p><p class="pxa-kpi-src">{s}</p></li>'
         out += "</ul>"

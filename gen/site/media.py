@@ -8,7 +8,7 @@ media/_logos/*.png  — логотипы клиентов для главной 
 """
 import os, io, glob, re, html as _html
 from PIL import Image
-ROOT = "/tmp/claude-0/-home-claude/4160dc96-70e4-507e-bf5d-2fe78152fe1f/scratchpad"
+ROOT = __import__("os").environ.get("PXA_ROOT", "/home/claude/src")
 MEDIA = ROOT + "/media"
 EXT = (".jpg", ".jpeg", ".png", ".webp")
 OUT = {}   # путь в сайте -> байты (то, что надо записать на диск)

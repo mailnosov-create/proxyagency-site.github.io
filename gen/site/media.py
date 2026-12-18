@@ -91,6 +91,20 @@ def gallery(slug, title):
     if not figs and not vid: return ""
     return f'<section class="pxa pxa-sec pxa-tint" id="pxa-media"><div class="pxa-wrap"><h2 class="pxa-h2">Материалы проекта</h2>{vid}<div class="pxa-shots">{figs}</div></div></section>'
 
+CLIENT_NAMES = ["Vinity group","Миндаль","Music bar 11","Гимназия","Фиолет","Форте Маре","Порто Мальтезе","Штакеншнейдер","Банкетный зал Петръ","Лапландия","Ямские бани","Якудза премиум","Бали","Баку","BB&burgers","Royalbeach","Retro Car Show Спб","Парк Отель Ая","Отель Горное озеро","Гостиница Старые друзья","Санаторий Беловодье","Спа-курорт Кедровый","АНО Дом Латинской Америки","H.U.T.","Оружейный квартал","Отели Невский берег","Бочкаревский пивоваренный завод","АЗС «ОПТИ»","Академия isource ГПН"]
+
+def clients_marquee():
+    """Бегущая строка с названиями клиентов (две строки, в разные стороны)."""
+    n = len(CLIENT_NAMES); h = (n + 1) // 2
+    rows = [CLIENT_NAMES[:h], CLIENT_NAMES[h:]]
+    out = ""
+    for i, names in enumerate(rows):
+        lis = "".join(f"<li>{_html.escape(x)}</li>" for x in names)
+        dur = round(5.5 * len(names))
+        rev = " pxa-rev" if i else ""
+        out += f'<div class="pxa-marq{rev}" style="--d:{dur}s"><div class="pxa-marq-track"><ul>{lis}</ul><ul aria-hidden="true">{lis}</ul></div></div>'
+    return f'<section class="pxa pxa-sec" id="pxa-clients" style="padding-top:40px;padding-bottom:40px"><div class="pxa-wrap"><p class="pxa-clients-t">Нам доверяют</p></div>{out}</section>'
+
 def logos():
     fs = sorted(f for f in glob.glob(f"{MEDIA}/_logos/*") if f.lower().endswith(EXT))
     if not fs: return ""
@@ -104,6 +118,16 @@ def logos():
     return f'<section class="pxa pxa-sec" id="pxa-clients"><div class="pxa-wrap"><p class="pxa-clients-t">Нам доверяют</p><ul class="pxa-clients">{items}</ul></div></section>'
 
 CSS = """
+.pxa-marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);margin-top:6px}
+.pxa-marq-track{display:flex;width:max-content;animation:pxa-marq var(--d,120s) linear infinite}
+.pxa-marq.pxa-rev .pxa-marq-track{animation-direction:reverse}
+.pxa-marq:hover .pxa-marq-track{animation-play-state:paused}
+.pxa-marq ul{display:flex;list-style:none;margin:0;padding:0}
+.pxa-marq li{white-space:nowrap;padding:10px 0;font-size:20px;font-weight:600;color:#3B3F63}
+.pxa-marq li::after{content:"•";margin:0 26px;color:#B9B5E6}
+@keyframes pxa-marq{to{transform:translateX(-50%)}}
+@media (max-width:760px){.pxa-marq li{font-size:16px}.pxa-marq li::after{margin:0 18px}}
+@media (prefers-reduced-motion:reduce){.pxa-marq-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.pxa-marq ul[aria-hidden]{display:none}.pxa-marq ul{flex-wrap:wrap;justify-content:center}.pxa-marq-track{padding:0 16px}}
 .pxa-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px;align-items:start}
 .pxa-shots:has(.pxa-shot:only-child){grid-template-columns:1fr;max-width:900px}
 .pxa-shot{margin:0;background:#fff;border:1px solid var(--pxa-line,#E3E5F1);border-radius:20px;overflow:hidden}

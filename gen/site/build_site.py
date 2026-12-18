@@ -155,7 +155,7 @@ def media_inject(path, h):
             if not cv: return m.group(0)
             return re.sub(r'<div class="pxa-cover"[^>]*>[^<]*</div>', f'<img class="pxa-cover-img" src="{cv}" loading="lazy" alt="" style="{M.COVER_STYLE.get(sl, "")}">', m.group(0), count=1)
         h = re.sub(r'<article class="pxa-case">.*?</article>', hrep, h, flags=re.S)
-        lg = M.logos()
+        lg = M.logos() or M.clients_marquee()
         if lg: h = h.replace('<section class="pxa pxa-sec" id="pxa-services"', lg + '<section class="pxa pxa-sec" id="pxa-services"', 1); used = True
     if used or 'pxa-play' in h:
         h = h.replace("</body>", M.JS + "</body>", 1)

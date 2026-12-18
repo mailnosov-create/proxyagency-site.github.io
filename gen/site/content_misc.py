@@ -40,7 +40,7 @@ def contacts_page():
 </dl></div>
 <div class="pxa-panel"><h3>Обсудить проект</h3>{contact_form()}</div></div></div></section>''')
     parts.append(f'''<section class="pxa pxa-sec pxa-tint" id="pxa-map"><div class="pxa-wrap"><h2 class="pxa-h2">Как нас найти</h2><div class="pxa-prose"><p>{ADDR}.</p><p><a class="pxa-more" href="https://yandex.ru/maps/?text=Санкт-Петербург%2C%20ул.%20Марата%2C%2086">Открыть в Яндекс Картах →</a></p></div></div></section>''')
-    parts.append('''<section class="pxa pxa-sec" id="pxa-req"><div class="pxa-wrap"><h2 class="pxa-h2">Реквизиты</h2><div class="pxa-prose"><p>ООО «Респект»<br>ОГРН 1137847297312<br>ИНН 7838493558, КПП 783801001<br>Место нахождения и почтовый адрес: 191119, г. Санкт-Петербург, ул. Марата, д. 86, офис 15Н (3 этаж, лофт)</p></div></div></section>''')
+    parts.append('''<section class="pxa pxa-sec" id="pxa-req"><div class="pxa-wrap"><h2 class="pxa-h2">Реквизиты</h2><div class="pxa-prose"><p>ООО «Респект»<br>ОГРН 1137847297312<br>КПП 783801001<br>Место нахождения и почтовый адрес: 191119, г. Санкт-Петербург, ул. Марата, д. 86, офис 15Н (3 этаж, лофт)</p></div></div></section>''')
     parts.append(footer())
     lb = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Proxy Agency", "url": SITE + "/", "telephone": "+78129855830", "email": "hello@proxyagency.ru",
           "address": {"@type": "PostalAddress", "addressLocality": "Санкт-Петербург", "streetAddress": "ул. Марата, д. 86", "addressCountry": "RU"}}

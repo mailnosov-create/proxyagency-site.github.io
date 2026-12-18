@@ -195,7 +195,7 @@ for mode, root in OUTS.items():
     for path, html in PAGES.items():
         html = postprocess(path, html)
         html = re.sub(r'<section class="pxa pxa-sec" id="pxa-team">.*?</section>\n?', "", html, flags=re.S)
-        html = html.replace('[Реквизиты: название юрлица, ИНН, ОГРН]', 'ООО «Респект», ИНН 7838493558')
+        html = html.replace('[Реквизиты: название юрлица, ИНН, ОГРН]', 'ООО «Респект»')
         html = html.replace('<a href="#">Telegram</a>\n<a href="#">WhatsApp</a>', '<a href="https://t.me/proxyagency_SPB" rel="noopener">Telegram</a>\n<a href="mailto:info@proxyagency.ru">Email</a>')
         h = to_preview(html, path) if mode == "preview" else html
         if mode == "prod": h = h.replace("</head>", METRIKA + "</head>", 1)

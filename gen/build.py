@@ -152,14 +152,6 @@ html01 = f"""<section class="pxa pxa-hero" id="pxa-top">
 </div>
 </div>
 
-<div class="pxa-trust">
-<span class="pxa-trust-l">Нам доверяют:</span>
-<span>ОПТИ</span>
-<span>Петров-Водкин</span>
-<span>Невский берег</span>
-<span>Алтайский замок</span>
-<span>Клиника им. Пирогова</span>
-</div>
 </div>
 </section>"""
 blocks.append(("01-header-hero", "Шапка и первый экран", css01, html01))
